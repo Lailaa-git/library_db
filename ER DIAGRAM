@@ -1,0 +1,55 @@
+erDiagram
+    AUTHOR ||--o{ BOOK_AUTHOR : writes
+    BOOK ||--o{ BOOK_AUTHOR : "written by"
+    BOOK ||--o{ COPY : has
+    BOOK ||--o{ RESERVATION : "reserved in"
+    MEMBER ||--o{ RESERVATION : makes
+    MEMBER ||--o{ LOAN : borrows
+    COPY ||--o{ LOAN : "lent in"
+AUTHOR {
+        int author_id PK
+        varchar first_name
+        varchar last_name
+        smallint birth_year "nullable"
+    }
+BOOK {
+        int book_id PK
+        varchar title
+        varchar isbn UK
+        smallint published_year
+        varchar genre
+    }
+BOOK_AUTHOR {
+        int book_id PK, FK
+        int author_id PK, FK
+    }
+COPY {
+        int copy_id PK
+        int book_id FK
+        varchar barcode UK
+        varchar status
+        date acquired_date
+    }
+MEMBER {
+        int member_id PK
+        varchar first_name
+        varchar last_name
+        varchar email UK
+        date joined_date
+        boolean active
+    }
+LOAN {
+        int loan_id PK
+        int copy_id FK
+        int member_id FK
+        date loan_date
+        date due_date
+        date returned_date "nullable"
+    }
+RESERVATION {
+        int reservation_id PK
+        int book_id FK
+        int member_id FK
+        timestamp reserved_at
+        varchar status
+    }
