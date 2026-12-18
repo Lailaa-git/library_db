@@ -15,6 +15,7 @@ CREATE ROLE librarian NOLOGIN;
 
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 
+
 GRANT USAGE ON SCHEMA public TO reader, librarian;
 GRANT SELECT ON author, book, book_author, copy TO reader;
 GRANT SELECT ON author, book, book_author, copy, member, loan, reservation TO librarian;
