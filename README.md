@@ -170,11 +170,11 @@ All SQL uses parameterized queries ("%s" placeholders), so user input is never i
 
 ### Modelling
 
-- Reservations refer to a book, not a copy.** A reader wants the book, not a specific physical copy.
-- Loans refer to a copy, not a book.** This shows exactly which physical copy is lent out.
+- Reservations refer to a book, not a copy. A reader wants the book, not a specific physical copy.
+- Loans refer to a copy, not a book. This shows exactly which physical copy is lent out.
 - "copy.status" is stored even though it can be derived from "loan". This is a deliberate trade-off: a small amount of duplication in exchange for fast and simple availability checks. The risk is that the two can get out of sync, which is why lending and returning are done in a transaction.
 - Foreign keys use "ON DELETE RESTRICT" for loans, copies and authors, so history cannot be lost by accident. Reservations are deleted together with their book or member ("CASCADE"), and "book_author" rows are deleted with their book.
-- CHECK constraints** protect the data: "due_date" > "loan_date", "returned_dat" >= "loan_date", valid status values, and sensible year ranges.
+- CHECK constraints protect the data: "due_date" > "loan_date", "returned_dat" >= "loan_date", valid status values, and sensible year ranges.
 
 ### Security
 
