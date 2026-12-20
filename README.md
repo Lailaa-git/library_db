@@ -12,17 +12,17 @@ Users:
 
 ## Database overview
 
-The database has seven tables. The ER diagram is in "LibraryLendingData.png", with the Mermaid source in "LibraryLendingData.mmd".
+The database has seven tables. The ER diagram (Crow's Foot notation) is in `LibraryLendingData.png`, with the Mermaid source in `LibraryLendingData.mmd`.
 
 | Table | Purpose |
-
-| "author" | Authors. "birth_year" can be NULL if its unknown. 
-| "book" | A title : title, ISBN, year, genre. |
-| "book_author" | Links books and authors. Resolves the many to many relationship. 
-| "copy" | A physical copy of a book, with barcode and status ("available", "onloan", "lost"). 
-| "member" | Library members. 
-| "loan" | A member borrows one copy. "returned_date" is NULL while the copy is on loan. 
-| "reservation" | A member reserves a book (status "waiting", "fulfilled", "cancelled"). 
+|---|---|
+| `author` | Authors. `birth_year` can be NULL if unknown. |
+| `book` | A title (not a physical object): title, ISBN, year, genre. |
+| `book_author` | Links books and authors. Resolves the many-to-many relationship. |
+| `copy` | A physical copy of a book, with barcode and status (`available`, `on_loan`, `lost`). |
+| `member` | Library members. |
+| `loan` | A member borrows one copy. `returned_date` is NULL while the copy is on loan. |
+| `reservation` | A member reserves a book (status `waiting`, `fulfilled`, `cancelled`). |
 
 Relationships:
 
