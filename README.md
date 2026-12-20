@@ -201,9 +201,9 @@ sql
 SELECT * FROM loan_perf WHERE member_id = 1234;
 
 
-| | Plan | Execution time |
+Plan | Execution time 
 
-| Before index | Seq Scan (read all 200,000 rows, discarded 199,960) | 7.3 ms |
-| After "CREATE INDEX ... (member_id)" | Bitmap Index Scan (went directly to the 40 matching rows) | 0.56 ms |
+Before index | Seq Scan (read all 200,000 rows, discarded 199,960) | 7.3 ms |
+After "CREATE INDEX ... (member_id)" | Bitmap Index Scan (went directly to the 40 matching rows) | 0.56 ms |
 The index made the query about 13 times faster, because the database no longer has to read the whole table. The cost is extra storage and slightly slower inserts. The index is clearly worth it for a column that is searched often and has many different values. The script also creates six indexes on the real tables: on the foreign keys "copy.book_id", "loan.copy_id", "loan.member_id", "reservation.book_id" and "reservation.member_id", and a partial index on "loan.due_date" for open loans only. With only a few hundred rows the database may still choose to read the whole table, which is correct behaviour for small tables, but the indexes will matter as the data grows.
 
