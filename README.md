@@ -12,7 +12,7 @@ Users:
 
 ## Database overview
 
-The database has seven tables. The ER diagram (Crow's Foot notation) is in `LibraryLendingData.png`, with the Mermaid source in `LibraryLendingData.mmd`.
+The database has seven tables. The ER diagram (Crow's Foot notation) is in LibraryLendingData.png, with the Mermaid source in LibraryLendingData.mmd.
 
 ## Table  Purpose 
 
