@@ -14,8 +14,8 @@ Users:
 
 The database has seven tables. The ER diagram (Crow's Foot notation) is in `LibraryLendingData.png`, with the Mermaid source in `LibraryLendingData.mmd`.
 
-| Table | Purpose |
--
+## Table  Purpose 
+
 | author | Authors. birth_year can be NULL if unknown. |
 | book | A title (not a physical object): title, ISBN, year, genre. |
 | book_author | Links books and authors. Resolves the many-to-many relationship. |
