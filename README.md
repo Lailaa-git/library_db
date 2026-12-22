@@ -64,7 +64,6 @@ LibraryLendingData.mmd / .png   ER diagram
 ### Creating and populating the database
 
 Run these commands from the root of the repository. Then use "psql", the PostgreSQL command line tool.
-
 1. Create the database:
 
 psql -d postgres -c "CREATE DATABASE library_db;"
@@ -80,32 +79,24 @@ psql -d library_db -f sql/3_data.sql
 "1_schema.sql" drops and recreates all tables, so it can be run again to reset the database. "3_data.sql" starts with "TRUNCATE", so it can also be run again without creating duplicates.
 
 3. Create the login user for the Python application. Here you can choose your own password:
-
 psql -d library_db -c "CREATE ROLE library_app LOGIN PASSWORD "choose_a_password" IN ROLE librarian;"
 If your PostgreSQL requires a user, add "-U your_postgres_user" to the commands.
 
 ### Running the backend
 
 1. Go to the backend folder:
-
 cd backend
 python3 -m venv venv
 source venv/bin/activate
  
 
 2. Install dependencies:
-
-
 pip install -r requirements.txt
 
-
 3. Create your configuration file by copying the template, then fill in your password:
-
 cp .env.example .env
 
 4. Start the application:
-
-
 python3 app.py
 
 
@@ -188,9 +179,9 @@ All SQL uses parameterized queries ("%s" placeholders), so user input is never i
 ### Transactions
 
 Lending a copy runs several statements in one transaction:
-1. check that the member exists and is active,
-2. set the copy to "on_loan", but only if it is currently "available",
-3. insert the loan.
+- 1. check that the member exists and is active,
+- 2. set the copy to "on_loan", but only if it is currently "available",
+- 3. insert the loan.
 This has to be a transaction because the copy status and the loan record describe the same fact. Without a transaction, a failure after step 2 could leave a copy marked as lent out with no loan, or the opposite. With a transaction, either everything is saved or nothing is. This was tested by trying to lend a copy with an invalid due date where the database rejected the loan with a violation check, and the copy was still "available" afterwards. Step 2 uses a conditional update ("WHERE" status = "available"), so two librarians cannot lend the same copy at the same time. Returning a copy ("return_copy") works the same way: the loan is closed and the copy is set to "available" in one transaction.
 
 ### Optimization
@@ -200,8 +191,7 @@ This has to be a transaction because the copy status and the loan record describ
 sql
 SELECT * FROM loan_perf WHERE member_id = 1234;
 
-
-Plan | Execution time 
+### Plan 
 
 Before index | Seq Scan (read all 200,000 rows, discarded 199,960) | 7.3 ms |
 After "CREATE INDEX ... (member_id)" | Bitmap Index Scan (went directly to the 40 matching rows) | 0.56 ms |
